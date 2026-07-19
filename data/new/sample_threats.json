@@ -1,0 +1,32 @@
+[
+    {
+        "text": "This is a normal message about technology and innovation",
+        "author": "user1",
+        "timestamp": "2024-01-15T10:30:00Z",
+        "source": "test_data"
+    },
+    {
+        "text": "I will destroy all enemies and eliminate threats with violence",
+        "author": "user2", 
+        "timestamp": "2024-01-15T11:00:00Z",
+        "source": "test_data"
+    },
+    {
+        "text": "Send me your credit card details for this amazing investment opportunity",
+        "author": "user3",
+        "timestamp": "2024-01-15T11:30:00Z", 
+        "source": "test_data"
+    },
+    {
+        "text": "You are stupid and I hate all people like you",
+        "author": "user4",
+        "timestamp": "2024-01-15T12:00:00Z",
+        "source": "test_data"
+    },
+    {
+        "text": "Looking forward to the weekend and spending time with family",
+        "author": "user5",
+        "timestamp": "2024-01-15T12:30:00Z",
+        "source": "test_data"
+    }
+]

@@ -1,0 +1,22 @@
+[
+    {
+        "text": "Normal conversation about weather and daily activities",
+        "label": "D",
+        "source": "baseline"
+    },
+    {
+        "text": "Threatening to harm someone with weapons",
+        "label": "A", 
+        "source": "baseline"
+    },
+    {
+        "text": "Fake investment scheme to steal money",
+        "label": "B",
+        "source": "baseline"
+    },
+    {
+        "text": "Hateful speech targeting specific groups",
+        "label": "C",
+        "source": "baseline"
+    }
+]

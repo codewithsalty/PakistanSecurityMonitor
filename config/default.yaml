@@ -1,0 +1,514 @@
+# Dark Watch AI v2.0 - Default Configuration
+# Comprehensive configuration for threat detection and analysis system
+
+# Application Settings
+app:
+  name: "Dark Watch AI v2.0"
+  version: "2.0.0"
+  environment: "development"  # development, staging, production
+  debug: false
+  timezone: "UTC"
+  language: "en"
+  
+# Server Configuration
+server:
+  host: "localhost"
+  port: 8501
+  max_upload_size: 200  # MB
+  session_timeout: 3600  # seconds
+  enable_cors: true
+  cors_origins: ["*"]
+  
+# Database Configuration
+database:
+  url: "sqlite:///dark_watch.db"
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout: 30
+  pool_recycle: 3600
+  echo: false  # Set to true for SQL debugging
+  
+  # Connection retry settings
+  retry:
+    max_attempts: 3
+    backoff_factor: 2
+    max_delay: 60
+
+# Model Configuration
+models:
+  # Global model settings
+  device: "cpu"  # cpu, cuda, auto
+  cache_dir: "./models"
+  download_timeout: 300
+  max_memory_usage: 0.8  # Fraction of available memory
+  
+  # XLM-R Model (M1)
+  xlm_r:
+    enabled: true
+    model_name: "xlm-roberta-base"
+    max_length: 512
+    batch_size: 16
+    weight: 0.25
+    
+  # Rules-Based Model (M2)
+  rules:
+    enabled: true
+    weight: 0.15
+    patterns_file: "config/threat_patterns.json"
+    case_sensitive: false
+    
+  # Semantic Embeddings Model (M3)
+  semantic:
+    enabled: true
+    model_name: "all-MiniLM-L6-v2"
+    similarity_threshold: 0.7
+    weight: 0.20
+    
+  # Sentiment & Aggression Model (M4)
+  sentiment:
+    enabled: true
+    model_name: "cardiffnlp/twitter-roberta-base-sentiment-latest"
+    aggression_threshold: 0.6
+    weight: 0.15
+    
+  # Entity & Pattern Model (M5)
+  entities:
+    enabled: true
+    use_spacy: false  # Set to true if spaCy is available
+    spacy_model: "en_core_web_sm"
+    weight: 0.15
+    
+  # Anomaly Detection Model (M6)
+  anomaly:
+    enabled: true
+    contamination: 0.1
+    n_estimators: 100
+    weight: 0.10
+
+# Fusion System Configuration
+fusion:
+  # Ensemble method: weighted_average, voting, stacking
+  method: "weighted_average"
+  
+  # Class thresholds
+  thresholds:
+    class_a: 0.5  # Violence threshold
+    class_b: 0.5  # Fraud threshold
+    class_c: 0.5  # Hate speech threshold
+  
+  # Confidence calculation
+  confidence:
+    method: "entropy"  # entropy, variance, agreement
+    min_confidence: 0.1
+    max_confidence: 0.95
+
+# Data Processing Configuration
+processing:
+  # Batch processing settings
+  batch_size: 100
+  max_workers: 4
+  chunk_size: 1000
+  
+  # Text preprocessing
+  preprocessing:
+    lowercase: true
+    remove_urls: false  # Keep URLs for analysis
+    remove_mentions: false  # Keep mentions for analysis
+    remove_hashtags: false  # Keep hashtags for analysis
+    normalize_unicode: true
+    max_length: 10000
+    min_length: 10
+  
+  # Anonymization settings
+  anonymization:
+    enabled: false
+    preserve_structure: true
+    replacement_strategy: "placeholder"  # placeholder, random, hash
+    
+    # PII types to anonymize
+    pii_types:
+      usernames: true
+      emails: true
+      phone_numbers: true
+      urls: false  # Keep for threat analysis
+      ip_addresses: true
+      credit_cards: true
+      ssn: true
+      names: false  # Keep for context
+
+# Connector Configuration
+connectors:
+  # Rate limiting
+  rate_limit:
+    requests_per_minute: 60
+    burst_limit: 10
+    backoff_factor: 2
+  
+  # Timeout settings
+  timeout:
+    connect: 10
+    read: 30
+    total: 60
+  
+  # Retry settings
+  retry:
+    max_attempts: 3
+    backoff_factor: 2
+    max_delay: 60
+  
+  # GDELT Connector
+  gdelt:
+    enabled: true
+    base_url: "https://api.gdeltproject.org/api/v2"
+    languages: ["en", "ur"]
+    max_records: 1000
+    
+  # Reddit Connector
+  reddit:
+    enabled: false  # Requires API credentials
+    client_id: ""
+    client_secret: ""
+    user_agent: "DarkWatchAI/2.0"
+    subreddits: ["worldnews", "news", "security"]
+    include_comments: true
+    min_score: 10
+    
+  # Twitter/X Connector
+  twitter:
+    enabled: false  # Requires API credentials
+    bearer_token: ""
+    api_key: ""
+    api_secret: ""
+    access_token: ""
+    access_token_secret: ""
+    tweet_fields: ["created_at", "author_id", "public_metrics", "lang"]
+    max_results: 100
+    
+  # Telegram Connector
+  telegram:
+    enabled: false  # Requires API credentials
+    api_id: ""
+    api_hash: ""
+    bot_token: ""
+    channels: []
+    
+  # Mastodon Connector
+  mastodon:
+    enabled: false  # Requires instance configuration
+    instance_url: "https://mastodon.social"
+    access_token: ""
+    
+  # Hacker News Connector
+  hackernews:
+    enabled: true
+    base_url: "https://hacker-news.firebaseio.com/v0"
+    max_items: 500
+    include_comments: true
+    security_keywords: ["security", "hack", "breach", "vulnerability"]
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # File logging
+  file:
+    enabled: true
+    path: "logs/darkwatch.log"
+    max_size: 100  # MB
+    backup_count: 5
+    rotation: "daily"  # daily, weekly, monthly
+  
+  # Console logging
+  console:
+    enabled: true
+    colored: true
+  
+  # Specific logger levels
+  loggers:
+    "transformers": "WARNING"
+    "urllib3": "WARNING"
+    "requests": "WARNING"
+    "asyncio": "WARNING"
+
+# Security Configuration
+security:
+  # API security
+  api:
+    enable_authentication: false
+    jwt_secret: "your-secret-key-here"
+    jwt_expiration: 3600
+    rate_limiting: true
+  
+  # Data encryption
+  encryption:
+    enabled: false
+    algorithm: "AES-256-GCM"
+    key_rotation_days: 90
+  
+  # Input validation
+  validation:
+    max_text_length: 50000
+    allowed_file_types: [".txt", ".csv", ".json", ".jsonl"]
+    max_file_size: 50  # MB
+    sanitize_input: true
+
+# Monitoring Configuration
+monitoring:
+  # Metrics collection
+  metrics:
+    enabled: true
+    collection_interval: 60  # seconds
+    retention_days: 30
+  
+  # Health checks
+  health:
+    enabled: true
+    check_interval: 30  # seconds
+    endpoints: ["/health", "/metrics"]
+  
+  # Performance monitoring
+  performance:
+    enabled: true
+    track_memory: true
+    track_cpu: true
+    track_response_time: true
+    alert_thresholds:
+      memory_usage: 0.9
+      cpu_usage: 0.8
+      response_time: 5.0  # seconds
+
+# Cache Configuration
+cache:
+  # Model cache
+  models:
+    enabled: true
+    ttl: 86400  # 24 hours
+    max_size: 1000  # MB
+  
+  # Results cache
+  results:
+    enabled: true
+    ttl: 3600  # 1 hour
+    max_entries: 10000
+  
+  # Redis cache (optional)
+  redis:
+    enabled: false
+    url: "redis://localhost:6379/0"
+    password: ""
+    db: 0
+
+# Evaluation Configuration
+evaluation:
+  # Test data
+  test_data:
+    synthetic_size: 1000
+    class_distribution: [0.3, 0.3, 0.4]  # A, B, C
+    noise_level: 0.1
+  
+  # Metrics
+  metrics:
+    primary: ["precision", "recall", "f1"]
+    secondary: ["accuracy", "auc", "confusion_matrix"]
+    target_precision: 0.80
+  
+  # Cross-validation
+  cross_validation:
+    enabled: true
+    folds: 5
+    stratified: true
+
+# Offline Processing Configuration
+offline:
+  # Directory monitoring
+  directories:
+    base: "data/base"
+    new: "data/new"
+    output: "data/output"
+    archive: "data/archive"
+  
+  # File processing
+  file_processing:
+    supported_formats: ["json", "csv", "txt", "jsonl"]
+    batch_size: 1000
+    parallel_processing: true
+    max_workers: 4
+  
+  # Scheduling
+  schedule:
+    enabled: false
+    interval: "1h"  # 1h, 1d, 1w
+    auto_archive: true
+    archive_after_days: 30
+
+# UI Configuration
+ui:
+  # Streamlit settings
+  streamlit:
+    theme: "dark"
+    sidebar_state: "expanded"
+    wide_mode: true
+    initial_sidebar_state: "expanded"
+  
+  # Dashboard settings
+  dashboard:
+    refresh_interval: 30  # seconds
+    max_items_display: 1000
+    chart_height: 400
+    
+  # Tabs configuration
+  tabs:
+    overview: true
+    explore: true
+    daily_delta: true
+    connectors: true
+    settings: true
+
+# Notification Configuration
+notifications:
+  # Email notifications
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: ""
+    password: ""
+    from_address: "darkwatch@yourdomain.com"
+    
+  # Webhook notifications
+  webhook:
+    enabled: false
+    url: ""
+    headers: {}
+    
+  # Alert thresholds
+  alerts:
+    high_threat_volume: 100  # threats per hour
+    model_performance_drop: 0.1  # drop in accuracy
+    system_error_rate: 0.05  # error rate threshold
+
+# Backup Configuration
+backup:
+  # Database backup
+  database:
+    enabled: true
+    schedule: "daily"  # daily, weekly, monthly
+    retention_days: 30
+    compression: true
+    
+  # Model backup
+  models:
+    enabled: false
+    schedule: "weekly"
+    retention_weeks: 4
+    
+  # Configuration backup
+  config:
+    enabled: true
+    schedule: "weekly"
+    retention_weeks: 8
+
+# Development Configuration
+development:
+  # Debug settings
+  debug:
+    enabled: false
+    profiling: false
+    memory_tracking: false
+    
+  # Testing
+  testing:
+    mock_apis: false
+    synthetic_data: true
+    fast_mode: false  # Skip heavy operations
+    
+  # Hot reload
+  hot_reload:
+    enabled: false
+    watch_directories: ["src", "app", "connectors"]
+
+# Production Configuration
+production:
+  # Performance optimization
+  optimization:
+    model_quantization: false
+    batch_optimization: true
+    memory_optimization: true
+    
+  # Scaling
+  scaling:
+    auto_scaling: false
+    min_instances: 1
+    max_instances: 10
+    target_cpu_utilization: 70
+    
+  # Load balancing
+  load_balancing:
+    enabled: false
+    algorithm: "round_robin"  # round_robin, least_connections, ip_hash
+
+# Feature Flags
+features:
+  # Experimental features
+  experimental:
+    advanced_nlp: false
+    real_time_processing: false
+    multi_language_support: true
+    
+  # Beta features
+  beta:
+    api_v2: false
+    enhanced_ui: false
+    ml_explanations: true
+    
+  # Deprecated features
+  deprecated:
+    legacy_api: false
+    old_ui: false
+
+# Custom Extensions
+extensions:
+  # Plugin system
+  plugins:
+    enabled: false
+    directory: "plugins"
+    auto_load: false
+    
+  # Custom models
+  custom_models:
+    enabled: false
+    directory: "custom_models"
+    
+  # Custom connectors
+  custom_connectors:
+    enabled: false
+    directory: "custom_connectors"
+
+# Environment-specific overrides
+environments:
+  development:
+    app:
+      debug: true
+    logging:
+      level: "DEBUG"
+    database:
+      echo: true
+    
+  staging:
+    app:
+      debug: false
+    logging:
+      level: "INFO"
+    
+  production:
+    app:
+      debug: false
+    logging:
+      level: "WARNING"
+    security:
+      api:
+        enable_authentication: true
+    monitoring:
+      metrics:
+        enabled: true

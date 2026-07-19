@@ -1,0 +1,312 @@
+{
+  "version": "2.0.0",
+  "last_updated": "2024-01-01",
+  "description": "Comprehensive threat detection patterns for Dark Watch AI v2.0",
+  
+  "patterns": {
+    "violence": {
+      "class": "A",
+      "description": "Violence and physical threat patterns",
+      "keywords": [
+        "kill", "murder", "assassinate", "execute", "eliminate", "destroy",
+        "bomb", "explosion", "attack", "assault", "violence", "weapon",
+        "gun", "knife", "sword", "rifle", "pistol", "ammunition",
+        "terrorist", "terrorism", "jihad", "martyrdom", "suicide bomber",
+        "massacre", "genocide", "war", "battle", "combat", "fight",
+        "hurt", "harm", "damage", "injure", "wound", "torture",
+        "threat", "threaten", "intimidate", "menace", "endanger"
+      ],
+      "phrases": [
+        "death to", "kill all", "must die", "deserve to die",
+        "blow up", "shoot up", "take down", "wipe out",
+        "declare war", "holy war", "armed struggle",
+        "blood will flow", "heads will roll", "pay with blood",
+        "time to act", "take action", "strike back",
+        "revenge is coming", "payback time", "settle the score"
+      ],
+      "regex_patterns": [
+        "\\b(kill|murder|assassinate)\\s+(him|her|them|all)\\b",
+        "\\b(bomb|attack|destroy)\\s+(the|their)\\s+\\w+",
+        "\\b(death|violence|war)\\s+to\\s+\\w+",
+        "\\b(shoot|stab|hurt)\\s+(up|down|them)",
+        "\\b(terrorist|bombing|explosion)\\s+attack"
+      ],
+      "weight": 1.0
+    },
+    
+    "fraud": {
+      "class": "B", 
+      "description": "Fraud and financial crime patterns",
+      "keywords": [
+        "scam", "fraud", "cheat", "steal", "robbery", "theft",
+        "money laundering", "embezzlement", "ponzi", "pyramid scheme",
+        "fake", "counterfeit", "forgery", "identity theft",
+        "credit card", "bank account", "social security", "ssn",
+        "phishing", "malware", "ransomware", "hacking", "breach",
+        "bitcoin", "cryptocurrency", "investment", "profit", "guaranteed",
+        "easy money", "get rich", "financial freedom", "passive income",
+        "wire transfer", "western union", "moneygram", "paypal",
+        "urgent", "limited time", "act now", "exclusive offer"
+      ],
+      "phrases": [
+        "send money", "wire transfer", "cash advance", "upfront payment",
+        "processing fee", "tax payment", "customs fee", "legal fee",
+        "inheritance money", "lottery winnings", "prize money",
+        "investment opportunity", "guaranteed returns", "risk free",
+        "double your money", "triple your investment", "easy profit",
+        "work from home", "make money online", "passive income",
+        "click here", "download now", "verify account", "update information",
+        "suspended account", "security alert", "immediate action required",
+        "congratulations you won", "you have been selected",
+        "claim your prize", "limited time offer", "act fast"
+      ],
+      "regex_patterns": [
+        "\\b(send|wire|transfer)\\s+(money|cash|funds)\\b",
+        "\\b(guaranteed|risk.free)\\s+(profit|return|income)\\b",
+        "\\b(inheritance|lottery|prize)\\s+(money|winnings|funds)\\b",
+        "\\b(click|download|verify|update)\\s+(here|now|account|information)\\b",
+        "\\b(suspended|frozen|locked)\\s+account\\b",
+        "\\$\\d+[,.]?\\d*\\s+(guaranteed|profit|return)",
+        "\\b\\d+%\\s+(return|profit|interest)\\b"
+      ],
+      "weight": 1.0
+    },
+    
+    "hate_speech": {
+      "class": "C",
+      "description": "Hate speech and discriminatory content patterns", 
+      "keywords": [
+        "hate", "racism", "racist", "discrimination", "prejudice",
+        "nazi", "fascist", "supremacist", "extremist", "radical",
+        "inferior", "superior", "subhuman", "vermin", "parasite",
+        "genocide", "ethnic cleansing", "holocaust", "exterminate",
+        "deportation", "expulsion", "segregation", "apartheid",
+        "slur", "offensive", "derogatory", "insulting", "degrading",
+        "bigot", "bigotry", "intolerance", "xenophobia", "islamophobia",
+        "antisemitism", "homophobia", "transphobia", "misogyny"
+      ],
+      "phrases": [
+        "go back to", "not welcome here", "don't belong",
+        "pure race", "master race", "racial purity", "blood and soil",
+        "white power", "black power", "ethnic superiority",
+        "religious war", "holy war", "crusade against",
+        "cleanse the", "purify the", "rid ourselves of",
+        "they are taking over", "invasion of", "replacement theory",
+        "traditional values", "preserve our culture", "defend our heritage",
+        "real americans", "true patriots", "native born",
+        "illegal aliens", "foreign invaders", "cultural marxism"
+      ],
+      "regex_patterns": [
+        "\\b(go\\s+back\\s+to|not\\s+welcome)\\s+\\w+",
+        "\\b(pure|master|superior)\\s+race\\b",
+        "\\b(white|black|racial)\\s+power\\b",
+        "\\b(cleanse|purify|rid)\\s+(the|ourselves\\s+of)\\s+\\w+",
+        "\\b(invasion|replacement)\\s+(of|theory)\\b",
+        "\\b(illegal|foreign)\\s+(aliens|invaders)\\b"
+      ],
+      "weight": 1.0
+    },
+    
+    "cybersecurity": {
+      "class": "B",
+      "description": "Cybersecurity threat patterns",
+      "keywords": [
+        "hack", "hacker", "hacking", "exploit", "vulnerability", "breach",
+        "malware", "virus", "trojan", "ransomware", "spyware", "adware",
+        "phishing", "spoofing", "social engineering", "pretexting",
+        "ddos", "dos", "botnet", "zombie", "backdoor", "rootkit",
+        "keylogger", "password", "credential", "authentication", "bypass",
+        "injection", "xss", "sql injection", "buffer overflow",
+        "zero day", "0day", "exploit kit", "payload", "shellcode",
+        "darkweb", "dark web", "tor", "onion", "anonymous", "proxy"
+      ],
+      "phrases": [
+        "hack into", "break into", "gain access", "unauthorized access",
+        "steal data", "data breach", "information theft", "identity theft",
+        "install malware", "deploy virus", "spread infection",
+        "take down", "bring down", "crash system", "disable security",
+        "bypass security", "circumvent protection", "evade detection",
+        "social engineer", "trick user", "deceive victim",
+        "launch attack", "execute payload", "run exploit",
+        "cover tracks", "hide evidence", "remain anonymous"
+      ],
+      "regex_patterns": [
+        "\\b(hack|break)\\s+into\\s+\\w+",
+        "\\b(steal|theft)\\s+(data|information|credentials)\\b",
+        "\\b(bypass|circumvent|evade)\\s+(security|detection|protection)\\b",
+        "\\b(launch|execute|deploy)\\s+(attack|exploit|malware)\\b",
+        "\\b(unauthorized|illegal)\\s+access\\b"
+      ],
+      "weight": 0.8
+    },
+    
+    "extremism": {
+      "class": "A",
+      "description": "Extremist ideology and radicalization patterns",
+      "keywords": [
+        "extremist", "radical", "fundamentalist", "militant", "insurgent",
+        "revolution", "uprising", "rebellion", "resistance", "liberation",
+        "martyrdom", "sacrifice", "glory", "honor", "duty", "calling",
+        "infidel", "kafir", "crusader", "zionist", "imperialist",
+        "caliphate", "emirate", "sharia", "jihad", "mujahideen",
+        "propaganda", "recruitment", "indoctrination", "radicalization",
+        "cell", "network", "organization", "movement", "cause"
+      ],
+      "phrases": [
+        "join the cause", "answer the call", "take up arms",
+        "fight for", "die for", "sacrifice for", "martyr for",
+        "holy war", "sacred duty", "divine mission", "god's will",
+        "true believers", "faithful followers", "chosen ones",
+        "enemy of", "war against", "struggle against", "fight against",
+        "establish caliphate", "implement sharia", "restore order",
+        "purify society", "cleanse the land", "defend the faith",
+        "recruit soldiers", "train fighters", "prepare for war"
+      ],
+      "regex_patterns": [
+        "\\b(join|answer|take\\s+up)\\s+(the\\s+)?(cause|call|arms)\\b",
+        "\\b(fight|die|sacrifice|martyr)\\s+for\\s+\\w+",
+        "\\b(holy|sacred|divine)\\s+(war|duty|mission)\\b",
+        "\\b(enemy|war|struggle|fight)\\s+(of|against)\\s+\\w+",
+        "\\b(establish|implement|restore)\\s+(caliphate|sharia|order)\\b"
+      ],
+      "weight": 1.0
+    },
+    
+    "drug_trafficking": {
+      "class": "B",
+      "description": "Drug trafficking and illegal substance patterns",
+      "keywords": [
+        "drugs", "narcotics", "cocaine", "heroin", "methamphetamine", "fentanyl",
+        "marijuana", "cannabis", "weed", "hash", "ecstasy", "mdma",
+        "trafficking", "smuggling", "distribution", "dealing", "selling",
+        "cartel", "supplier", "dealer", "pusher", "runner", "mule",
+        "shipment", "package", "delivery", "pickup", "drop", "stash",
+        "money laundering", "cash", "payment", "transaction", "transfer",
+        "border", "customs", "checkpoint", "route", "corridor"
+      ],
+      "phrases": [
+        "move product", "ship goods", "make delivery", "arrange pickup",
+        "clean money", "wash cash", "process payment", "handle transaction",
+        "cross border", "avoid customs", "bypass security", "safe passage",
+        "establish route", "secure corridor", "control territory",
+        "expand operation", "increase supply", "meet demand",
+        "recruit runners", "find mules", "hire muscle", "buy protection",
+        "eliminate competition", "take over market", "control distribution"
+      ],
+      "regex_patterns": [
+        "\\b(move|ship|deliver|transport)\\s+(product|goods|package)\\b",
+        "\\b(clean|wash|launder)\\s+(money|cash|funds)\\b",
+        "\\b(cross|bypass|avoid)\\s+(border|customs|security)\\b",
+        "\\b(establish|secure|control)\\s+(route|corridor|territory)\\b",
+        "\\b(recruit|find|hire)\\s+(runners|mules|muscle)\\b"
+      ],
+      "weight": 0.9
+    }
+  },
+  
+  "modifiers": {
+    "urgency": {
+      "keywords": ["urgent", "immediate", "now", "asap", "quickly", "fast", "hurry"],
+      "weight_multiplier": 1.2
+    },
+    "secrecy": {
+      "keywords": ["secret", "hidden", "private", "confidential", "classified", "covert"],
+      "weight_multiplier": 1.1
+    },
+    "planning": {
+      "keywords": ["plan", "prepare", "organize", "coordinate", "schedule", "arrange"],
+      "weight_multiplier": 1.3
+    },
+    "recruitment": {
+      "keywords": ["recruit", "join", "enlist", "volunteer", "participate", "contribute"],
+      "weight_multiplier": 1.2
+    },
+    "financial": {
+      "keywords": ["money", "cash", "payment", "fund", "finance", "invest", "profit"],
+      "weight_multiplier": 1.1
+    }
+  },
+  
+  "context_patterns": {
+    "temporal": {
+      "immediate": ["now", "today", "tonight", "immediately", "asap"],
+      "near_future": ["tomorrow", "next week", "soon", "shortly", "upcoming"],
+      "planned": ["scheduled", "planned", "organized", "prepared", "arranged"]
+    },
+    "location": {
+      "specific": ["address", "location", "place", "venue", "site", "coordinates"],
+      "general": ["city", "country", "region", "area", "zone", "territory"],
+      "movement": ["travel", "move", "go", "arrive", "depart", "transport"]
+    },
+    "communication": {
+      "direct": ["call", "text", "message", "email", "contact", "reach"],
+      "coded": ["signal", "code", "symbol", "sign", "indication", "hint"],
+      "secure": ["encrypted", "secure", "private", "protected", "safe"]
+    }
+  },
+  
+  "exclusions": {
+    "news_reporting": {
+      "keywords": ["reported", "according to", "sources say", "news", "journalist"],
+      "weight_multiplier": 0.5
+    },
+    "academic_discussion": {
+      "keywords": ["research", "study", "analysis", "academic", "scholarly", "theoretical"],
+      "weight_multiplier": 0.3
+    },
+    "fictional_content": {
+      "keywords": ["movie", "book", "novel", "story", "fiction", "character", "plot"],
+      "weight_multiplier": 0.2
+    },
+    "historical_reference": {
+      "keywords": ["historical", "history", "past", "ancient", "medieval", "century"],
+      "weight_multiplier": 0.4
+    }
+  },
+  
+  "scoring": {
+    "base_score": 0.1,
+    "keyword_score": 0.1,
+    "phrase_score": 0.3,
+    "regex_score": 0.5,
+    "context_bonus": 0.2,
+    "modifier_bonus": 0.1,
+    "exclusion_penalty": 0.5,
+    "max_score": 1.0,
+    "min_score": 0.0
+  },
+  
+  "languages": {
+    "english": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "urdu": {
+      "enabled": true,
+      "weight": 1.0,
+      "patterns": {
+        "violence": {
+          "keywords": ["قتل", "مار", "حملہ", "دہشت گردی", "جنگ", "لڑائی"],
+          "phrases": ["موت کے گھاٹ", "خون کا بدلہ", "جہاد فی سبیل اللہ"]
+        },
+        "hate_speech": {
+          "keywords": ["نفرت", "تعصب", "امتیاز", "ذات پات"],
+          "phrases": ["واپس جاؤ", "یہاں کا نہیں", "ہمارا ملک"]
+        }
+      }
+    },
+    "arabic": {
+      "enabled": false,
+      "weight": 1.0
+    }
+  },
+  
+  "validation": {
+    "min_pattern_length": 3,
+    "max_pattern_length": 100,
+    "min_confidence": 0.1,
+    "max_confidence": 1.0,
+    "require_multiple_indicators": true,
+    "context_window": 50
+  }
+}
