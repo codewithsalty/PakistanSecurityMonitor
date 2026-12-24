@@ -1,10 +1,14 @@
-<p align="center"><img src="assets/readme/hero.svg" width="100%" alt="Pakistan Security Monitor: open-source threat intelligence"/></p>
+<p align="center"><a href="https://paksecuritymonitor.streamlit.app"><img src="assets/readme/hero.svg" width="100%" alt="Pakistan Security Monitor: open-source threat intelligence"/></a></p>
 
-<p align="center"><img src="assets/readme/stats.svg" width="100%" alt="6 data feeds, 6 models, 2 interfaces, Urdu and Roman Urdu"/></p>
+<p align="center">
+  <a href="https://paksecuritymonitor.streamlit.app"><img src="assets/readme/b-demo.svg" width="23%" alt="Live demo"/></a>
+</p>
+
+<p align="center"><a href="https://paksecuritymonitor.streamlit.app"><img src="assets/readme/stats.svg" width="100%" alt="6 data feeds, 6 models, 2 interfaces, Urdu and Roman Urdu"/></a></p>
 
 <br/>
 
-<h3><img src="assets/readme/s-overview.svg" width="100%" alt="Overview"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-overview.svg" width="100%" alt="Overview"/></a></h3>
 
 Pakistan Security Monitor collects public posts and news, scores them for security relevance and shows the result on a dashboard with a map, trends and search. It handles Urdu, Roman Urdu and English.
 
@@ -12,13 +16,13 @@ Pakistan Security Monitor collects public posts and news, scores them for securi
 
 <br/>
 
-<h3><img src="assets/readme/s-flow.svg" width="100%" alt="How it works"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-flow.svg" width="100%" alt="How it works"/></a></h3>
 
-<p align="center"><img src="assets/readme/flow.svg" width="100%" alt="Connectors to models to fusion to SQLite to dashboard"/></p>
+<p align="center"><a href="#readme"><img src="assets/readme/flow.svg" width="100%" alt="Connectors to models to fusion to SQLite to dashboard"/></a></p>
 
 <br/>
 
-<h3><img src="assets/readme/s-models.svg" width="100%" alt="Models"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-models.svg" width="100%" alt="Models"/></a></h3>
 
 | | Model | Job | Source |
 |---|---|---|---|
@@ -33,13 +37,13 @@ Pakistan Security Monitor collects public posts and news, scores them for securi
 
 <br/>
 
-<h3><img src="assets/readme/s-stack.svg" width="100%" alt="Tech stack"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-stack.svg" width="100%" alt="Tech stack"/></a></h3>
 
-<p align="center"><img src="assets/readme/stack.svg" width="100%" alt="Python, PyTorch, Hugging Face, scikit-learn, Streamlit, FastAPI, Plotly, SQLite"/></p>
+<p align="center"><a href="#readme"><img src="assets/readme/stack.svg" width="100%" alt="Python, PyTorch, Hugging Face, scikit-learn, Streamlit, FastAPI, Plotly, SQLite"/></a></p>
 
 <br/>
 
-<h3><img src="assets/readme/s-start.svg" width="100%" alt="Quick start"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-start.svg" width="100%" alt="Quick start"/></a></h3>
 
 ```bash
 git clone https://github.com/codewithsalty/PakistanSecurityMonitor.git
@@ -71,7 +75,7 @@ It listens on port 8003. Interactive docs are at http://localhost:8003/docs.
 
 <br/>
 
-<h3><img src="assets/readme/s-docs.svg" width="100%" alt="Docs"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-docs.svg" width="100%" alt="Docs"/></a></h3>
 
 | | |
 |---|---|
@@ -83,7 +87,7 @@ Released under the [MIT license](LICENSE).
 
 <br/>
 
-<p align="center"><img src="assets/readme/footer.svg" width="100%" alt="Built by Salman Khan"/></p>
+<p align="center"><a href="https://github.com/codewithsalty"><img src="assets/readme/footer.svg" width="100%" alt="Built by Salman Khan"/></a></p>
 
 <p align="center">
   <a href="https://github.com/codewithsalty">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/s4lmankhan">LinkedIn</a> &nbsp;·&nbsp; <a href="https://salman-khan.dev">Portfolio</a> &nbsp;·&nbsp; <a href="mailto:codewithsalty@gmail.com">Email</a>
